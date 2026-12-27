@@ -1,6 +1,21 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+### Security
+- Release binaries are built with the latest Go 1.26 patch release instead of 1.26.0. This removes 34 known vulnerabilities in the Go standard library that the CLI code could reach.
+- Updated `golang.org/x/net` to 0.65.0, `golang.org/x/text` to 0.45.0 and `goldmark` to 1.8.8 for their security fixes.
+
+### Changed
+- Updated `gjson` to 1.22.1, `golang.org/x/term` to 0.49.0, and the terminal UI libraries `bubbletea`, `bubbles` and `glamour` to their latest patch releases.
+
+## 1.20261115.0 - 2026-11-15
+
+### Fixed
+- Include trigger files (`triggers/*.md`) in `muxi push` bundles. The bundle matched only `triggers/*.yaml`, but triggers are markdown, so every trigger was dropped on a registry round-trip.
+- Bundle the scripts named by a trigger's `auth:` frontmatter (runtime per-trigger auth, muxi-ai/runtime#382) in `muxi push`, and keep each file's Unix mode in the bundle so the script is still executable after `muxi pull`. The runtime refuses to load a formation whose `auth` script is missing or not executable. URLs, absolute paths and paths outside the formation directory are not bundled.
+
+## 1.20260713.0 - 2026-07-13
 
 ### Added
 - `muxi tuning` command group for the formation self-improvement review flow: `show` (live MUXI.md), `pending` (suggested revision awaiting review), `apply` (promote PENDING-MUXI.md to live, opening its watch windows), and `dismiss` (discard; dismissed learnings are never re-proposed). Uses the runtime tuning admin API.
@@ -12,10 +27,6 @@
 
 ### Changed
 - Exclude `PENDING-MUXI.md` from `muxi deploy` bundles: it is runtime-written tuning state, never operator-authored. The live `MUXI.md` stays bundled for first deploys; on updates the server preserves its own newer copy over the bundled one.
-
-### Fixed
-- Include trigger files (`triggers/*.md`) in `muxi push` bundles. The bundle matched only `triggers/*.yaml`, but triggers are markdown, so every trigger was dropped on a registry round-trip.
-- Bundle the scripts named by a trigger's `auth:` frontmatter (runtime per-trigger auth, muxi-ai/runtime#382) in `muxi push`, and keep each file's Unix mode in the bundle so the script is still executable after `muxi pull`. The runtime refuses to load a formation whose `auth` script is missing or not executable. URLs, absolute paths and paths outside the formation directory are not bundled.
 
 ## 0.20260501.1 - 2026-05-01
 
