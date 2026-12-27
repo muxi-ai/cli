@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.20261227.0] - 2026-12-27
 
 ### Security
 - Release binaries are built with the latest Go 1.26 patch release instead of 1.26.0. This removes 34 known vulnerabilities in the Go standard library that the CLI code could reach.
