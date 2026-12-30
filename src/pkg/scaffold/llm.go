@@ -14,17 +14,17 @@ import (
 
 // Common models for each capability
 var commonTextModels = []string{
-	"openai/gpt-5",
-	"openai/gpt-5-mini",
-	"anthropic/claude-sonnet-4-5",
+	"openai/gpt-5.4",
+	"openai/gpt-5.4-mini",
+	"anthropic/claude-sonnet-4-6",
 	"anthropic/claude-haiku-4-5",
-	"google/gemini-2.5-flash",
+	"google/gemini-3.6-flash",
 }
 
 var commonVisionModels = []string{
-	"google/gemini-2.5-flash",
-	"anthropic/claude-sonnet-4-5",
-	"openai/gpt-5",
+	"google/gemini-3.6-flash",
+	"anthropic/claude-sonnet-4-6",
+	"openai/gpt-5.4",
 }
 
 var commonAudioModels = []string{
@@ -32,9 +32,9 @@ var commonAudioModels = []string{
 }
 
 var commonDocumentModels = []string{
-	"openai/gpt-5",
-	"anthropic/claude-sonnet-4-5",
-	"google/gemini-2.5-flash",
+	"openai/gpt-5.4",
+	"anthropic/claude-sonnet-4-6",
+	"google/gemini-3.6-flash",
 }
 
 var commonEmbeddingModels = []string{
@@ -44,9 +44,9 @@ var commonEmbeddingModels = []string{
 }
 
 var commonStreamingModels = []string{
-	"openai/gpt-5-mini",
+	"openai/gpt-5.4-mini",
 	"anthropic/claude-haiku-4-5",
-	"google/gemini-2.5-flash",
+	"google/gemini-3.6-flash",
 }
 
 // ConfigureLLM runs the LLM configuration wizard
@@ -464,7 +464,7 @@ func configureModelSettings(rootDir, capability, model string) error {
 	settings.MaxRetries = retriesStr
 	ui.PromptSuccess("  Max retries", retriesStr)
 
-	ui.Dimmed("  Model to use if primary fails (e.g., openai/gpt-4o-mini)")
+	ui.Dimmed("  Model to use if primary fails (e.g., openai/gpt-5.4-mini)")
 	fallbackModel, err := wizard.PromptString("  Fallback model (optional)", "", nil)
 	if err != nil {
 		return err
@@ -745,7 +745,7 @@ func configureGlobalSettings(rootDir string) error {
 	ui.PromptSuccess("  Max retries", retriesStr)
 
 	// Fallback model
-	ui.Dimmed("  Model to use if primary fails (e.g., openai/gpt-4o-mini)")
+	ui.Dimmed("  Model to use if primary fails (e.g., openai/gpt-5.4-mini)")
 	fallbackModel, err := wizard.PromptString("  Default fallback model (optional)", "", nil)
 	if err != nil {
 		return err
@@ -916,7 +916,7 @@ func extractModelForCapability(content, capability string) string {
 
 func validateModelFormat(input string) error {
 	if !strings.Contains(input, "/") {
-		return fmt.Errorf("model must be in format: provider/model (e.g., openai/gpt-5)")
+		return fmt.Errorf("model must be in format: provider/model (e.g., openai/gpt-5.4)")
 	}
 	return nil
 }
