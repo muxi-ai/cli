@@ -28,7 +28,7 @@ var commonVisionModels = []string{
 }
 
 var commonAudioModels = []string{
-	"openai/whisper-1",
+	"openai/gpt-transcribe",
 }
 
 var commonDocumentModels = []string{

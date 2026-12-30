@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- The LLM setup wizard suggests `openai/gpt-transcribe` for audio instead of `openai/whisper-1`, which OpenAI shuts down on February 26, 2027.
+
 ## [1.20261227.0] - 2026-12-27
 
 ### Security
