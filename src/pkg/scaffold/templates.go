@@ -123,7 +123,7 @@ server:
   api_keys:
     openai: "${{ secrets.OPENAI_API_KEY }}"
   models:
-    - text: "openai/gpt-4o"
+    - text: "openai/gpt-5.4"
 
 `)
 	}

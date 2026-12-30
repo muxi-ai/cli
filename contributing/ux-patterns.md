@@ -251,7 +251,7 @@ Select provider:
   [1] OpenAI
   [2] Anthropic
   ...
-  [21] Anyscale
+  [21] Ollama
 Select (1-21): _  ← Error-prone!
 ```
 
@@ -668,10 +668,10 @@ apiKey, err := wizard.PromptString("OpenAI API Key", "", nil)
 if apiKey != "" {
     config.APIKey = apiKey
     ui.PromptSuccess("API Key", "***")
-    ui.PromptSuccess("Model", "openai/gpt-5-mini")
+    ui.PromptSuccess("Model", "openai/gpt-5.4-mini")
 } else {
     ui.PromptSkipped("API Key")
-    ui.PromptSuccess("Model", "openai/gpt-5-mini (add API key later)")
+    ui.PromptSuccess("Model", "openai/gpt-5.4-mini (add API key later)")
 }
 ```
 
