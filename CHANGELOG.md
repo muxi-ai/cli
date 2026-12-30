@@ -5,6 +5,13 @@
 ### Changed
 - The LLM setup wizard suggests `openai/gpt-transcribe` for audio instead of `openai/whisper-1`, which OpenAI shuts down on February 26, 2027.
 - `muxi new` and the LLM setup wizard no longer suggest models that are shut down or about to be. The new suggestions are `gpt-5.4`, `gpt-5.4-mini`, `claude-sonnet-4-6` and `gemini-3.6-flash`. They replace `gpt-5`, `gpt-5-mini`, `gpt-4o`, `gpt-4o-mini`, `claude-sonnet-4-5`, `gemini-2.0-flash` and `gemini-2.5-flash`.
+- The LLM setup wizard suggests current models for Groq, xAI, DeepSeek, Together, Fireworks, Moonshot, MiniMax and GLM. The old suggestions no longer exist at these providers.
+
+### Removed
+- Anyscale is no longer in the LLM setup wizard, because its public API closed in 2024.
+
+### Fixed
+- The Azure OpenAI, AWS Bedrock and Vertex AI templates contained settings that the runtime does not read. They now show the environment variables and files it does read.
 
 ## [1.20261227.0] - 2026-12-27
 

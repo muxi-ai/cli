@@ -251,7 +251,7 @@ Select provider:
   [1] OpenAI
   [2] Anthropic
   ...
-  [21] Anyscale
+  [21] Ollama
 Select (1-21): _  ← Error-prone!
 ```
 
